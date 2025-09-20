@@ -1,0 +1,21 @@
+spring:
+
+  application:
+    name: bookmanagement
+
+  datasource:
+    url: jdbc:h2:mem:bookmanagement
+
+    username: sa
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  h2:
+    console:
+      enabled: true
+
+
+
