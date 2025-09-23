@@ -1,11 +1,13 @@
 package com.bookmanagement.bookmanagement.service;
 
 
+import com.bookmanagement.bookmanagement.exception.BookNotFoundException;
 import com.bookmanagement.bookmanagement.module.Book;
 import com.bookmanagement.bookmanagement.repository.BookRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class BookService {
@@ -25,12 +27,15 @@ public class BookService {
         return bookRepository.findAll();
     }
 
-    public Book getBookById(Long id) {
-        return bookRepository.findById(id).orElse(null);
+    public Optional<Book> getBookById(Long id) {
+        return bookRepository.findById(id);
     }
 
     public Book updateBookById(Book book, Long id) {
-        Book dbBook=this.getBookById(id);
+        Book dbBook=this.getBookById(id).orElse(null);
+        if(dbBook==null){
+            throw new BookNotFoundException("Book not found with id"+id);
+        }
 
         if(!book.getAuthor().isBlank()){
             dbBook.setAuthor(book.getAuthor());
@@ -49,7 +54,10 @@ public class BookService {
     }
 
     public Book deleteBookById(Long id) {
-        Book book=getBookById(id);
+        Book book=getBookById(id).orElse(null);
+        if(book==null){
+            throw new BookNotFoundException("Book is not found");
+        }
         bookRepository.deleteById(id);
         return book;
 
